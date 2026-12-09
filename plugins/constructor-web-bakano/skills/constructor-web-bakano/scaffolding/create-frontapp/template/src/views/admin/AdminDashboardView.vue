@@ -39,7 +39,7 @@ onMounted(cargar)
 <template>
   <section class="dash">
     <div v-if="error" class="dash__error">
-      <i class="fa-solid fa-triangle-exclamation"></i>
+      <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
       <p>{{ error }}</p>
       <button class="btn btn--ghost" @click="cargar">Reintentar</button>
     </div>
@@ -54,7 +54,7 @@ onMounted(cargar)
       </template>
       <TransitionGroup v-else name="rise" appear>
         <article v-for="(m, i) in metricas" :key="m.label" class="stat" :style="{ transitionDelay: `${i * 60}ms` }">
-          <span class="stat__icon"><i :class="m.icono"></i></span>
+          <span class="stat__icon"><i :class="m.icono" aria-hidden="true"></i></span>
           <p class="stat__label">{{ m.label }}</p>
           <p class="stat__valor">{{ m.valor }}</p>
         </article>

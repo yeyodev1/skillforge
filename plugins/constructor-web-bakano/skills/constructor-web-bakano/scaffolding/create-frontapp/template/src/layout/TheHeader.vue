@@ -5,9 +5,11 @@ import { site } from '@/config/site'
 import { useUserStore } from '@/stores/user'
 import { useBodyScroll } from '@/composables/useBodyScroll'
 import { useFocusTrap } from '@/composables/useFocusTrap'
+import { useEnlaceActivo } from '@/composables/useEnlaceActivo'
 import TheMenu from '@/layout/TheMenu.vue'
 
 const route = useRoute()
+const { esActivo } = useEnlaceActivo()
 const userStore = useUserStore()
 const menuOpen = ref(false)
 const burger = ref<HTMLButtonElement | null>(null)
@@ -30,7 +32,16 @@ watch(() => route.fullPath, cerrar)
       <RouterLink to="/" class="header__logo" @click="cerrar">{{ site.name }}</RouterLink>
 
       <nav v-if="!siempreMenu" class="header__nav" aria-label="Principal">
-        <RouterLink v-for="link in site.nav" :key="link.to" :to="link.to" class="header__link">
+        <RouterLink
+          v-for="link in site.nav"
+          :key="link.to"
+          :to="link.to"
+          class="header__link"
+          :class="{ 'is-active': esActivo(link.to) }"
+          active-class=""
+          exact-active-class=""
+          :aria-current="esActivo(link.to) ? 'page' : undefined"
+        >
           {{ link.label }}
         </RouterLink>
         <RouterLink v-if="userStore.isAdmin" to="/admin" class="header__link">Panel</RouterLink>
@@ -124,7 +135,8 @@ watch(() => route.fullPath, cerrar)
       transition: transform 0.35s $ease;
     }
 
-    &.router-link-exact-active {
+    &.router-link-exact-active,
+    &.is-active {
       color: $accent-deep;
 
       &::after {

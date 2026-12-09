@@ -53,6 +53,9 @@ No te saltes fases ni las reordenes.
      inferior.
    - **Skeleton loading siempre:** toda vista que espera datos muestra skeletons con la forma del contenido real,
      nunca un spinner solo ni "Cargando…". Además, estado vacío y estado de error.
+   - **Íconos: todos de Font Awesome** (`<i class="fa-solid fa-…" aria-hidden="true">`, `fa-brands` para redes y
+     WhatsApp), ya cargado por CDN en `index.html`. Nunca emojis, otras librerías de íconos ni SVG a mano para algo
+     que Font Awesome ya tiene; solo los logos reales del cliente van como imagen. Botón de solo ícono con `aria-label`.
    - Transición entre rutas, microinteracciones, modales animados y `prefers-reduced-motion` respetado.
    - **Panel de administración siempre con sidebar:** todo vive bajo `/admin` dentro de `AdminLayout` (sidebar fijo
      y plegable en escritorio, a pantalla completa en móvil). Cada módulo se suma en `src/config/admin.ts`.

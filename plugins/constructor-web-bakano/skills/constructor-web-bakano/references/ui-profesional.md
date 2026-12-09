@@ -100,7 +100,22 @@ Ninguna vista que espere datos muestra un spinner solo, un texto "Cargando…" n
   `--three`): solo cuando aporta (marcas tech, producto, gaming), cargado diferido y nunca tapando el texto.
 - Respeta siempre `prefers-reduced-motion`.
 
-## 7. Checklist antes de dar el frontend por terminado
+## 7. Íconos: Font Awesome, siempre
+
+- Todos los íconos (o casi todos) son de Font Awesome 6, ya cargado por CDN en `index.html`:
+  `<i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>`. `fa-regular` para la variante de contorno y
+  `fa-brands` para redes y servicios (`fa-whatsapp`, `fa-instagram`, `fa-tiktok`, `fa-google`, `fa-cc-visa`).
+- Busca el nombre en fontawesome.com/search filtrando por *Free*. Mantén un solo estilo por zona (no mezcles
+  `solid` y `regular` en la misma barra).
+- **Prohibido:** emojis en la UI, Lucide, Heroicons, Material Icons, Iconify, y SVG dibujados a mano para un ícono
+  que Font Awesome ya tiene. **Permitido:** logos reales del cliente (como imagen), ilustraciones y animaciones de
+  trazo como el check de `BaseCheckbox`.
+- Accesibilidad: el ícono decorativo lleva `aria-hidden="true"`; un botón que solo tiene ícono lleva `aria-label`
+  con la acción en español ("Cerrar menú", "Eliminar producto"). Los íconos en el sidebar del admin se definen en
+  `src/config/admin.ts` como clase (`icon: 'fa-solid fa-box'`).
+- Chequeo: `grep -rnE '<i (class="fa|:class=)' src/ | grep -v aria-hidden` debe salir vacío.
+
+## 8. Checklist antes de dar el frontend por terminado
 
 - [ ] A 360 px: sin scroll horizontal, áreas táctiles de 44 px, texto legible.
 - [ ] Menú a pantalla completa con animación de apertura y cierre, scroll bloqueado y foco correcto.

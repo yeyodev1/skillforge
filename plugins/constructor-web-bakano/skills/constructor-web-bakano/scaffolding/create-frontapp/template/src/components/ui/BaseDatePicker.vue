@@ -93,23 +93,23 @@ watch(abierto, (si) => {
       @click="abierto ? cerrar() : (abierto = true)"
     >
       <span :class="{ 'date__placeholder': !model }">{{ model ? formatearFecha(model) : placeholder }}</span>
-      <i class="fa-regular fa-calendar"></i>
+      <i class="fa-regular fa-calendar" aria-hidden="true"></i>
     </button>
     <Transition name="rise">
-      <p v-if="error" class="field__error"><i class="fa-solid fa-circle-exclamation"></i> {{ error }}</p>
+      <p v-if="error" class="field__error"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> {{ error }}</p>
     </Transition>
 
     <BasePopover :open="abierto" :anchor="trigger" :title="label || placeholder" :min-width="340" @close="cerrar(false)">
       <div class="date" role="dialog" :aria-label="label || placeholder">
         <div class="date__head">
           <button type="button" class="date__nav" aria-label="Mes anterior" :disabled="!puedeAtras" @click="mes(-1)">
-            <i class="fa-solid fa-chevron-left"></i>
+            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
           </button>
           <Transition name="fade" mode="out-in">
             <p :key="titulo" class="date__title" aria-live="polite">{{ titulo }}</p>
           </Transition>
           <button type="button" class="date__nav" aria-label="Mes siguiente" :disabled="!puedeAdelante" @click="mes(1)">
-            <i class="fa-solid fa-chevron-right"></i>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
           </button>
         </div>
 

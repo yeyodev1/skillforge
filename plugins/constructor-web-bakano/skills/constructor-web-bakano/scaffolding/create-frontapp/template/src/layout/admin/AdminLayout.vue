@@ -35,7 +35,7 @@ watch(() => route.fullPath, cerrar)
     <div class="admin__body">
       <header class="admin__top">
         <button class="admin__burger" aria-label="Abrir menú" :aria-expanded="abierto" @click="abierto = true">
-          <i class="fa-solid fa-bars"></i>
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
         </button>
         <Transition name="fade" mode="out-in">
           <h1 :key="titulo" class="admin__title">{{ titulo }}</h1>
@@ -56,7 +56,7 @@ watch(() => route.fullPath, cerrar)
       <Transition name="drawer">
         <div v-if="abierto" ref="panel" class="drawer" role="dialog" aria-modal="true" aria-label="Menú del panel">
           <button class="drawer__close" aria-label="Cerrar menú" @click="cerrar">
-            <i class="fa-solid fa-xmark"></i>
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
           </button>
           <AdminSidebar movil @navegar="cerrar" />
         </div>

@@ -84,7 +84,7 @@ const estilo = computed(() =>
             <span class="popover__grip" aria-hidden="true"></span>
             <p class="popover__title">{{ title }}</p>
             <button class="popover__close" type="button" aria-label="Cerrar" @click="emit('close')">
-              <i class="fa-solid fa-xmark"></i>
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
             </button>
           </header>
           <slot />

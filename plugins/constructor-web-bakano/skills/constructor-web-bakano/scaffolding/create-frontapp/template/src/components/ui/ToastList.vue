@@ -21,7 +21,7 @@ const icons: Record<string, string> = {
           :class="`toasts__item--${toast.type}`"
           @click="toastStore.dismiss(toast.id)"
         >
-          <i :class="icons[toast.type]"></i>
+          <i :class="icons[toast.type]" aria-hidden="true"></i>
           <span>{{ toast.message }}</span>
         </div>
       </TransitionGroup>
