@@ -1,6 +1,6 @@
 {
   "name": "create-backapp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Scaffolding de backapps Bakano: Express 5 + Mongoose + TypeScript, listo para Vercel.",
   "type": "module",
   "bin": {
