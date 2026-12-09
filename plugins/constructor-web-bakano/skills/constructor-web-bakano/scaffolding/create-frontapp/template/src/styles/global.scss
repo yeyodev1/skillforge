@@ -79,7 +79,10 @@ input,
 select,
 textarea {
   font: inherit;
-  font-size: 0.95rem;
+  // Mínimo 16px: con menos, iOS hace zoom a la página al tocar el campo.
+  font-size: max(1rem, 1em);
+  // Sin esto un control con ancho intrínseco (date) se sale de su contenedor flex.
+  min-width: 0;
   color: $ink;
   background: $surface;
   border: 1px solid $line;
@@ -95,6 +98,23 @@ textarea {
     border-color: $accent;
     box-shadow: 0 0 0 3px rgba($accent, 0.15);
   }
+}
+
+// iOS Safari ignora width:100% en date/time (usa su ancho nativo y se sale de la
+// tarjeta) y los colapsa cuando están vacíos. appearance:none los vuelve cajas normales.
+input[type='date'],
+input[type='time'],
+input[type='datetime-local'] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  min-height: 3rem;
+  text-align: left;
+}
+
+input::-webkit-date-and-time-value {
+  text-align: left;
+  min-height: 1.5em;
 }
 
 label {

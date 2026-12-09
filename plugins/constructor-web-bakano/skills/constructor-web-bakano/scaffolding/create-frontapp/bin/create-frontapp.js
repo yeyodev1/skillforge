@@ -11,7 +11,8 @@
 //   --domain <host>       dominio de producción (ej: cliente.com) para meta tags y API
 //   --color <hex>         color de acento de la marca (default: #e6285c)
 //   --title <texto>       nombre visible de la marca (default: derivado del nombre)
-//   --gsap                agrega gsap
+//   --gsap                agrega gsap + composable useGsap (ScrollTrigger, limpieza, reduced motion)
+//   --three               agrega three.js + composable useThreeScene y una escena de ejemplo
 //   --eslint              agrega ESLint (flat config, regla de 300 líneas por .vue)
 //   --no-install          no instala dependencias
 //   --no-git              no inicializa git
@@ -63,7 +64,8 @@ const DEV_DEPS = {
 };
 
 const EXTRA_DEPS = {
-  gsap: { deps: { gsap: "^3.15.0" }, devDeps: {} },
+  gsap: { deps: { gsap: "^3.15.1" }, devDeps: {} },
+  three: { deps: { three: "^0.187.0" }, devDeps: { "@types/three": "^0.187.0" } },
   eslint: {
     deps: {},
     devDeps: {
@@ -86,6 +88,7 @@ function parseArgs(argv) {
     color: "",
     title: "",
     gsap: false,
+    three: false,
     eslint: false,
     install: true,
     git: true,
@@ -98,6 +101,7 @@ function parseArgs(argv) {
     if (a === "-h" || a === "--help") opts.help = true;
     else if (a === "-y" || a === "--yes") opts.yes = true;
     else if (a === "--gsap") opts.gsap = true;
+    else if (a === "--three") opts.three = true;
     else if (a === "--eslint") opts.eslint = true;
     else if (a === "--no-install") opts.install = false;
     else if (a === "--no-git") opts.git = false;
@@ -202,7 +206,8 @@ async function interactive(opts) {
     const apiPort = await ask(rl, "Puerto del backapp local", String(opts.apiPort));
     opts.apiPort = Number(apiPort) || DEFAULT_API_PORT;
     opts.pm = await ask(rl, "Gestor de paquetes (pnpm/npm)", opts.pm || detectPm());
-    if (!opts.gsap) opts.gsap = await confirm(rl, "¿Agregar gsap?", false);
+    if (!opts.gsap) opts.gsap = await confirm(rl, "¿Agregar gsap (animaciones y scroll)?", false);
+    if (!opts.three) opts.three = await confirm(rl, "¿Agregar three.js (escena 3D)?", false);
     if (!opts.eslint) opts.eslint = await confirm(rl, "¿Agregar ESLint (regla de 300 líneas)?", false);
   } finally {
     rl.close();
@@ -292,8 +297,14 @@ async function main() {
     format: 'prettier --write "src/**/*.{ts,vue,scss,json,md}"',
   };
 
-  if (opts.gsap) {
-    Object.assign(deps, EXTRA_DEPS.gsap.deps);
+  // Extras con código: se copia su src/ y sus notas se suman al CLAUDE.md del proyecto.
+  for (const extra of ["gsap", "three"]) {
+    if (!opts[extra]) continue;
+    copyDir(path.join(EXTRAS_DIR, extra, "src"), path.join(target, "src"), vars);
+    const notas = path.join(EXTRAS_DIR, extra, "CLAUDE.extra.md");
+    fs.appendFileSync(path.join(target, "CLAUDE.md"), render(fs.readFileSync(notas, "utf8"), vars));
+    Object.assign(deps, EXTRA_DEPS[extra].deps);
+    Object.assign(devDeps, EXTRA_DEPS[extra].devDeps);
   }
 
   if (opts.eslint) {

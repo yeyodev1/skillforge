@@ -31,7 +31,8 @@ No te saltes fases ni las reordenes.
    lugar: ni commits, ni mensajes de commit, ni README, ni `CLAUDE.md`, ni `.env.example` (ahí solo el nombre de la
    variable vacío), ni prompts de subagentes que no las necesiten. Antes del primer commit corre
    `git check-ignore .env` y confirma que responde `.env`.
-3. **Mobile first.** Los estilos base son para 360 px; lo demás se agrega con `@include from('md')` hacia arriba.
+3. **Mobile first, todo.** Los estilos base son para 360 px; lo demás se agrega con `@include from('md')` hacia arriba.
+   Cada vista se revisa primero a 360 px.
 4. **Prohibido `display: grid`.** Todo layout es flexbox. Para "grillas" de tarjetas usa el mixin `flex-cards($basis, $gap)`.
    Al terminar, `grep -rn "display: grid\|grid-template" src/` en el frontapp debe salir vacío.
 5. **Un commit por archivo, en `main`.** `git add <archivo> && git commit -m "feat: ..."`, mensaje en español y
@@ -40,7 +41,16 @@ No te saltes fases ni las reordenes.
 7. **Convenciones de cada repo.** Manda el `CLAUDE.md` que deja cada CLI: backapp con comillas dobles y punto y coma,
    capas routes → controllers → services → models, `CustomError` en español; frontapp con `<script setup lang="ts">`,
    sin punto y coma, comillas simples, máximo 300 líneas por `.vue`, copy en `src/config/site.ts`, sin librerías UI ni Tailwind.
-8. **Avisa al terminar.** El usuario queda esperando: cierra con el reporte de la Fase 8.
+8. **UI profesional, sin excepciones.** Lee `references/ui-profesional.md` antes de la Fase 5. En resumen:
+   - **Menú siempre a pantalla completa**, con transiciones y animaciones de entrada y salida (enlaces escalonados,
+     hamburguesa que se vuelve X, scroll bloqueado).
+   - **Nunca controles nativos:** ni `<select>`, ni `<input type="date">` / `time` / `datetime-local`. Siempre
+     componentes propios (`BaseSelect`, `BaseDatePicker`…) con los estilos de la página; en móvil se abren como hoja
+     inferior.
+   - **Skeleton loading siempre:** toda vista que espera datos muestra skeletons con la forma del contenido real,
+     nunca un spinner solo ni "Cargando…". Además, estado vacío y estado de error.
+   - Transición entre rutas, microinteracciones, modales animados y `prefers-reduced-motion` respetado.
+9. **Avisa al terminar.** El usuario queda esperando: cierra con el reporte de la Fase 8.
 
 ## Fase 0: leer el brief y armar la ficha
 
@@ -92,11 +102,11 @@ mkdir -p <carpeta-de-proyectos>/<cliente> && cd <carpeta-de-proyectos>/<cliente>
 
 # Con los CLIs enlazados
 npx create-backapp  <cliente> -y --uploads --domain <dominio-produccion>
-npx create-frontapp <cliente> -y --title "<Nombre visible>" --color "<#hex de marca>" --domain <dominio-produccion>
+npx create-frontapp <cliente> -y --gsap --title "<Nombre visible>" --color "<#hex de marca>" --domain <dominio-produccion>
 
 # Con la copia incluida (mismos flags)
 node "$SKILL_DIR/scaffolding/create-backapp/bin/create-backapp.js"   <cliente> -y --uploads --domain <dominio-produccion>
-node "$SKILL_DIR/scaffolding/create-frontapp/bin/create-frontapp.js" <cliente> -y --title "<Nombre visible>" --color "<#hex de marca>" --domain <dominio-produccion>
+node "$SKILL_DIR/scaffolding/create-frontapp/bin/create-frontapp.js" <cliente> -y --gsap --title "<Nombre visible>" --color "<#hex de marca>" --domain <dominio-produccion>
 ```
 
 - **Carpeta de proyectos:** si existe `~/projects/work/bakano/clients`, va ahí. Si no, pregunta dónde crear los repos;
@@ -105,7 +115,11 @@ node "$SKILL_DIR/scaffolding/create-frontapp/bin/create-frontapp.js" <cliente> -
 
 - `--uploads` siempre que haya portadas, imágenes o archivos (casi siempre).
 - `--cron` si hay tareas programadas: vencimiento de accesos, recordatorios, reportes.
-- `--gsap` solo si el brief pide animación rica.
+- `--gsap` siempre: el menú a pantalla completa, las entradas y los momentos con scroll se hacen con GSAP. Trae
+  `src/composables/useGsap.ts` (ScrollTrigger registrado, limpieza al desmontar y "reducir movimiento" respetado).
+- `--three` cuando el brief o la marca piden 3D (tech, producto, gaming, una pieza de impacto en el hero). Trae
+  `src/composables/useThreeScene.ts` y `src/components/three/HeroScene.vue` de ejemplo; se carga siempre con
+  `defineAsyncComponent` para que three.js no entre al bundle principal.
 - `-y` es obligatorio: sin él el CLI hace preguntas interactivas que un agente no puede contestar.
 - El backapp nace con su `.env` listo: `JWT_SECRET` y `ADMIN_PASSWORD` generados y `DB_URI` apuntando a Mongo local.
   Esa línea `DB_URI` es la que reemplaza la Fase 2.
@@ -170,7 +184,12 @@ contenido, órdenes, alumnos y accesos).
 
 - Identidad desde la web de referencia: paleta en `colorVariables.module.scss`, fuentes en `index.html`, copy en `site.ts`.
 - La Cajita de Pagos se monta con estilos propios: contenedor, encabezado y resumen del pedido son nuestros, en SCSS.
-- Revisa cada vista a 360 px antes que en desktop. Verificación: `pnpm build` y recorrido en navegador.
+- Antes de la primera vista, crea los componentes base de `references/ui-profesional.md`: menú a pantalla completa
+  en `TheHeader.vue`, `BaseSelect`, `BaseDatePicker`, `BaseSkeleton` y los skeletons de cada tarjeta o lista, y la
+  transición entre rutas en `App.vue`. Las vistas se construyen encima de ellos, no al revés.
+- Cada vista con datos: skeleton mientras carga, estado vacío y estado de error.
+- Revisa cada vista a 360 px antes que en desktop. Verificación: `pnpm build`, recorrido en navegador y el checklist
+  de `references/ui-profesional.md`.
 
 ## Fase 6: contenido desde Google Drive
 
@@ -200,7 +219,9 @@ Antes de avisar, comprueba y reporta cada punto con su resultado real:
 - Login como admin y como alumno demo funcionan.
 - Un producto cargado desde Drive se ve en el catálogo y su video reproduce con el acceso del alumno demo.
 - El flujo de pago llega hasta la Cajita (el cobro real depende de que el dominio esté registrado en Payphone Developer).
-- `grep` de grid vacío; ningún `.vue` pasa de 300 líneas; `git status` limpio en ambos repos; `.env` sin versionar.
+- `grep` de grid vacío; `grep -rnE "<select|type=\"(date|time|datetime-local|month|week)\"" src/` vacío;
+  menú a pantalla completa animado y skeletons en cada vista con datos, comprobados a 360 px;
+  ningún `.vue` pasa de 300 líneas; `git status` limpio en ambos repos; `.env` sin versionar.
 
 El mensaje final incluye: rutas de los repos, URL local, credenciales del admin y del alumno demo (el usuario las
 necesita para entrar), qué quedó cargado, y la lista de **pendientes del lado del cliente**: dominio y URL de respuesta

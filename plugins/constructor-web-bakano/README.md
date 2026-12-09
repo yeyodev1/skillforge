@@ -47,6 +47,10 @@ O descarga el [ZIP desde Releases](https://github.com/yeyodev1/skillforge/releas
 ## 📏 Reglas que nunca rompe
 
 - 📱 **Mobile first**: se diseña a 360 px y se escala hacia arriba.
+- 🍔 **Menú a pantalla completa** con transiciones y animaciones de entrada y salida.
+- 🎛️ **Cero controles nativos**: nada de `<select>` ni inputs de fecha; componentes propios con los estilos de la marca.
+- 💀 **Skeleton loading siempre**, con estado vacío y de error en cada vista.
+- ✨ **GSAP** para animación y **three.js** para 3D (`--gsap`, `--three`), cargado diferido y respetando "reducir movimiento".
 - 🚫 **Cero `display: grid`**: todo el layout es flexbox.
 - 🧩 **Un commit por archivo**, en `main`, con mensajes en español.
 - 🤖 **Subagentes en paralelo** para backend, frontend, admin y contenido.
@@ -62,6 +66,7 @@ O descarga el [ZIP desde Releases](https://github.com/yeyodev1/skillforge/releas
 | `references/bunny-stream.md` | Subida, colecciones, subida directa por TUS y embeds firmados |
 | `references/contenido-drive.md` | Inventario, mapeo a productos y script de carga |
 | `references/accesos-alumnos.md` | Modelo de accesos, alumno demo, acceso manual y revocación |
+| `references/ui-profesional.md` | Reglas de interfaz: mobile first, menú a pantalla completa animado, cero controles nativos, skeletons y acabado profesional |
 | `scaffolding/` | Copia de `create-backapp` (Express 5 + Mongoose + TS) y `create-frontapp` (Vue 3 + Vite + TS + SCSS) |
 
 ## 🧪 Pruebas

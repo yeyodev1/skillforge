@@ -1,7 +1,7 @@
 {
   "name": "constructor-web-bakano",
-  "version": "1.1.0",
-  "description": "Del brief de una reunión a la plataforma funcionando: scaffolding con create-backapp y create-frontapp, MongoDB Atlas por MCP, Payphone, Bunny Stream, Cloudinary, Resend, carga de contenido desde Drive y accesos de alumnos.",
+  "version": "1.2.0",
+  "description": "Del brief de una reunión a la plataforma funcionando: scaffolding con create-backapp y create-frontapp, MongoDB Atlas por MCP, Payphone, Bunny Stream, Cloudinary, Resend, carga de contenido desde Drive y accesos de alumnos. Frontend mobile first con GSAP, three.js, menú a pantalla completa, componentes propios y skeletons.",
   "author": {
     "name": "Diego Reyes",
     "url": "https://github.com/yeyodev1"
@@ -19,6 +19,9 @@
     "cloudinary",
     "resend",
     "cursos",
-    "ecommerce"
+    "ecommerce",
+    "gsap",
+    "threejs",
+    "mobile-first"
   ]
 }

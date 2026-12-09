@@ -30,6 +30,24 @@ Si vite sirve código viejo tras un cambio grande: `rm -rf node_modules/.vite &&
 - **El copy vive en `src/config/site.ts`**, no dentro de los componentes.
 - Todo `VITE_*` queda expuesto en el navegador: nunca un secreto con ese prefijo.
 
+## UI: reglas que no se negocian
+
+- **Mobile first, todo.** Estilos base a 360 px, escritorio con `@include from('md')`. Cada vista se revisa
+  primero en móvil: sin scroll horizontal, áreas táctiles de 44 px, campos a 16 px o más.
+- **Menú siempre a pantalla completa** (`position: fixed; inset: 0; height: 100dvh`), con animación de entrada y
+  salida: hamburguesa que se vuelve X, enlaces que aparecen escalonados, scroll del fondo bloqueado con
+  `useBodyScroll`, cierre con Escape, al elegir enlace y al cambiar de ruta, foco atrapado mientras está abierto.
+- **Nunca controles nativos.** Prohibido `<select>` y `<input type="date|time|datetime-local|month|week|color">`.
+  Se usan componentes propios en `src/components/ui/` (`BaseSelect`, `BaseDatePicker`, `BaseTimePicker`,
+  `BaseCheckbox`, `BaseSwitch`) con los tokens de la marca, teclado y ARIA. En móvil se abren como hoja inferior.
+  `grep -rnE "<select|type=\"(date|time|datetime-local|month|week|color)\"" src/` debe salir vacío.
+- **Skeleton loading siempre.** Toda vista que espera datos muestra `BaseSkeleton` con la forma exacta del contenido
+  real (cero saltos de layout). Nunca un spinner solo, "Cargando…" ni pantalla en blanco. Cada vista con datos
+  tiene además estado vacío y estado de error con reintentar.
+- **Acabado profesional:** transición entre rutas, microinteracciones (hover solo con `@media (hover: hover)`,
+  `:active`, `:focus-visible`), modales animados que en móvil son hojas inferiores, toasts para feedback, nunca
+  `alert` ni `confirm`. Respeta siempre `prefers-reduced-motion`.
+
 ## Estilos: la trampa de `additionalData`
 
 `vite.config.ts` antepone `@/styles/index.scss` a **cada** bloque `<style lang="scss">`.
