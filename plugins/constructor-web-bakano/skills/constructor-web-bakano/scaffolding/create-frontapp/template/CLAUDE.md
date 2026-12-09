@@ -32,7 +32,10 @@ Si vite sirve código viejo tras un cambio grande: `rm -rf node_modules/.vite &&
   `find src -type f \( -name '*.vue' -o -name '*.ts' -o -name '*.js' -o -name '*.scss' \) | xargs wc -l | awk '$1>300 && $2!="total"'`
 - **Layout con flexbox.** Para "grillas" usar el mixin `flex-cards($basis, $gap)`.
 - **Nada de librerías UI ni Tailwind.** SCSS propio con los tokens de `src/styles/`.
-- **Iconos con Font Awesome por CDN** (`<i class="fa-solid fa-…">`). Sin emojis en la UI.
+- **Todos los íconos son de Font Awesome** (CDN ya cargado en `index.html`): `<i class="fa-solid fa-…" aria-hidden="true"></i>`,
+  `fa-brands` para redes y WhatsApp. Nada de emojis, otras librerías de íconos ni SVG a mano para algo que Font
+  Awesome ya tiene (excepción: logos reales del cliente, ilustraciones y animaciones de trazo). Botón de solo
+  ícono con `aria-label`. `grep -rnE '<i (class="fa|:class=)' src/ | grep -v aria-hidden` debe salir vacío.
 - **El copy vive en `src/config/site.ts`**, no dentro de los componentes.
 - Todo `VITE_*` queda expuesto en el navegador: nunca un secreto con ese prefijo.
 
