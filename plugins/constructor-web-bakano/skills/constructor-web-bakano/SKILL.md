@@ -40,7 +40,7 @@ No te saltes fases ni las reordenes.
 6. **Subagentes para el trabajo pesado.** Ver la sección *Orquestación*.
 7. **Convenciones de cada repo.** Manda el `CLAUDE.md` que deja cada CLI: backapp con comillas dobles y punto y coma,
    capas routes → controllers → services → models, `CustomError` en español; frontapp con `<script setup lang="ts">`,
-   sin punto y coma, comillas simples, máximo 300 líneas por `.vue`, copy en `src/config/site.ts`, sin librerías UI ni Tailwind.
+   sin punto y coma, comillas simples, copy en `src/config/site.ts`, sin librerías UI ni Tailwind.
 8. **El `.env` del backapp es la única fuente de verdad.** El `DB_URI` y todas las credenciales se leen del
    `.env` del backapp, en local y en producción. Nunca inventes, cambies ni dupliques un `DB_URI`: si ya hay uno
    que no apunta a `localhost`, ese es el que se usa (Diego usa la misma base en varios proyectos). Para
@@ -58,7 +58,17 @@ No te saltes fases ni las reordenes.
      y plegable en escritorio, a pantalla completa en móvil). Cada módulo se suma en `src/config/admin.ts`.
    - `create-frontapp` ya trae todo esto hecho (menú, `BaseSelect`, `BaseDatePicker`, `BaseTimePicker`,
      `BaseCheckbox`, `BaseSwitch`, `BaseSkeleton`, `AdminLayout`): se usan, no se reinventan.
-10. **Avisa al terminar.** El usuario queda esperando: cierra con el reporte de la Fase 8.
+10. **Ningún archivo pasa de 300 líneas**, contando todo: en un `.vue`, `<script setup>` + `<template>` + `<style>`
+    juntos; también `.ts`, `.js` y `.scss`, en los dos repos. Si uno llega, se refactoriza en el mismo cambio
+    separando responsabilidades (composables, servicios, subcomponentes, mixins), nunca partiéndolo en dos mitades.
+    Chequeo que debe salir vacío en cada repo:
+    `find src -type f \( -name '*.vue' -o -name '*.ts' -o -name '*.js' -o -name '*.scss' \) | xargs wc -l | awk '$1>300 && $2!="total"'`
+11. **Todo se prueba, absolutamente todo.** Nada se da por hecho sin verlo funcionar: build de los dos repos, backend
+    corriendo con cada endpoint nuevo llamado por `curl` (caso feliz, error de validación, sin token, con token),
+    y el frontend recorrido en el navegador con `agent-browser` a 390 px y 1366 px: cada vista, clic, formulario,
+    select, calendario, menú, estados de carga, vacío y error, flujo de login, compra y acceso, sin errores en
+    consola. Lo mismo en producción tras desplegar. Lo que no se pudo probar se reporta como no probado, con el motivo.
+12. **Avisa al terminar.** El usuario queda esperando: cierra con el reporte de la Fase 8.
 
 ## Fase 0: leer el brief y armar la ficha
 
@@ -259,14 +269,16 @@ Sigue `references/accesos-alumnos.md`. Tres cosas deben quedar funcionando:
 
 Antes de avisar, comprueba y reporta cada punto con su resultado real:
 
-- `pnpm build` pasa en los dos repos.
+- `pnpm build` pasa en los dos repos y cada endpoint nuevo respondió bien con `curl` (feliz, error y auth).
+- Recorrido completo con `agent-browser` a 390 px y 1366 px, sin errores de consola: menú, cada vista, formularios,
+  selects y calendarios propios, skeleton, vacío y error. Se adjuntan las capturas al reporte.
 - El backend conecta a Atlas y `/api/health` responde.
 - Login como admin y como alumno demo funcionan.
 - Un producto cargado desde Drive se ve en el catálogo y su video reproduce con el acceso del alumno demo.
 - El flujo de pago llega hasta la Cajita (el cobro real depende de que el dominio esté registrado en Payphone Developer).
 - `grep` de grid vacío; `grep -rnE "<select|type=\"(date|time|datetime-local|month|week)\"" src/` vacío;
   menú a pantalla completa animado y skeletons en cada vista con datos, comprobados a 360 px;
-  ningún `.vue` pasa de 300 líneas; `git status` limpio en ambos repos; `.env` sin versionar.
+  el chequeo de 300 líneas vacío en los dos repos; `git status` limpio en ambos repos; `.env` sin versionar.
 
 - `/api/health` en producción responde `"db":"connected"` y la auditoría SEO no deja críticos abiertos.
 

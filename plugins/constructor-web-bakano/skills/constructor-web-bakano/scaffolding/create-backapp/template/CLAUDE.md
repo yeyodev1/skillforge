@@ -9,7 +9,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **Start prod:** `__PM_RUN__ start`
 - **Format:** `__PM_RUN__ format` (Prettier)
 - **Seed admin:** `__PM_RUN__ seed:admin`
-- **No hay linter ni tests.** `__PM_RUN__ build` es la única verificación.
+- **No hay linter ni tests, pero todo se prueba:** `__PM_RUN__ build` sin errores, el servidor arrancado y cada
+  endpoint que tocaste llamado con `curl` (caso feliz, error de validación, sin token y con token), además de
+  `/api/health` con `"db":"connected"`. Nunca se reporta "listo" sin haberlo visto responder.
+
+## Reglas duras
+
+- **Ningún archivo pasa de 300 líneas** (`.ts`, `.js`). Si llega, se refactoriza en el mismo cambio: lógica de
+  negocio a `services/`, validaciones a helpers, rutas por recurso. Este chequeo debe salir vacío:
+  `find src api -type f \( -name '*.ts' -o -name '*.js' \) | xargs wc -l | awk '$1>300 && $2!="total"'`
 
 ## Tech Stack
 

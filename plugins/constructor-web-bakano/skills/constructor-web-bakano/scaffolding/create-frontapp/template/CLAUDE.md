@@ -17,13 +17,19 @@ __PM_RUN__ typecheck
 __PM_RUN__ format
 ```
 
-No hay suite de tests. La verificación es `__PM_RUN__ build` + revisión en navegador.
+No hay suite de tests, pero **todo se prueba antes de darlo por hecho**: `__PM_RUN__ build` sin errores,
+el chequeo de líneas de abajo vacío, y un recorrido real en el navegador (a 390 px y a 1366 px) de cada cosa que
+cambiaste: clics, formularios, teclado, estados de carga, vacío y error, sin errores en la consola. Si algo no se
+pudo probar, se dice explícitamente; nunca se reporta "listo" sin haberlo visto funcionar.
 Si vite sirve código viejo tras un cambio grande: `rm -rf node_modules/.vite && __PM_RUN__ dev --force`.
 
 ## Reglas duras
 
-- **Ningún `.vue` pasa de 300 líneas** (SFC entero). La salida no es partirlo en dos de 290:
-  es sacar la lógica a un composable y dejar un componente que solo compone.
+- **Ningún archivo pasa de 300 líneas**, contando todo: en un `.vue`, `<script setup>` + `<template>` + `<style>`
+  juntos; también `.ts`, `.js` y `.scss`. Si un archivo llega, se refactoriza en el mismo cambio: la lógica a un
+  composable o servicio, piezas de UI a subcomponentes, estilos repetidos a mixins. No vale partirlo en dos de 290
+  sin separar responsabilidades. Este chequeo debe salir vacío:
+  `find src -type f \( -name '*.vue' -o -name '*.ts' -o -name '*.js' -o -name '*.scss' \) | xargs wc -l | awk '$1>300 && $2!="total"'`
 - **Layout con flexbox.** Para "grillas" usar el mixin `flex-cards($basis, $gap)`.
 - **Nada de librerías UI ni Tailwind.** SCSS propio con los tokens de `src/styles/`.
 - **Iconos con Font Awesome por CDN** (`<i class="fa-solid fa-…">`). Sin emojis en la UI.
