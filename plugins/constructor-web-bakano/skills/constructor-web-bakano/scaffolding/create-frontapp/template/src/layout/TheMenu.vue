@@ -4,10 +4,12 @@
 // Todo con CSS: funciona igual con o sin GSAP, y respeta "reducir movimiento".
 import { site } from '@/config/site'
 import { useUserStore } from '@/stores/user'
+import { useEnlaceActivo } from '@/composables/useEnlaceActivo'
 
 defineProps<{ open: boolean }>()
 const emit = defineEmits<{ close: [] }>()
 const userStore = useUserStore()
+const { esActivo } = useEnlaceActivo()
 
 const redes = Object.entries(site.social).filter(([, url]) => url) as Array<[string, string]>
 const iconoRed: Record<string, string> = {
@@ -27,6 +29,10 @@ const iconoRed: Record<string, string> = {
             :key="link.to"
             :to="link.to"
             class="menu__link"
+            :class="{ 'is-active': esActivo(link.to) }"
+            active-class=""
+            exact-active-class=""
+            :aria-current="esActivo(link.to) ? 'page' : undefined"
             :style="{ '--i': i }"
             @click="emit('close')"
           >
@@ -53,7 +59,7 @@ const iconoRed: Record<string, string> = {
               rel="noopener"
               :aria-label="red"
             >
-              <i :class="iconoRed[red]"></i>
+              <i :class="iconoRed[red]" aria-hidden="true"></i>
             </a>
           </div>
         </div>
@@ -90,7 +96,7 @@ const iconoRed: Record<string, string> = {
     color: rgba($paper, 0.92);
     @include transition(color);
 
-    &.router-link-exact-active {
+    &.is-active {
       color: $accent;
     }
 
