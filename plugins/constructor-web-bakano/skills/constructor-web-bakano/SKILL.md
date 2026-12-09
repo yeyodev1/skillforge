@@ -45,6 +45,9 @@ No te saltes fases ni las reordenes.
    `.env` del backapp, en local y en producción. Nunca inventes, cambies ni dupliques un `DB_URI`: si ya hay uno
    que no apunta a `localhost`, ese es el que se usa (Diego usa la misma base en varios proyectos). Para
    producción, las variables se suben a Vercel desde ese mismo `.env` con `scripts/subir-env-vercel.sh`.
+   Vercel guarda las variables como Secret y **no deja leerlas de vuelta**: el `.env` local es la única copia legible.
+   Nunca lo borres ni lo muevas; el script deja un respaldo en `~/respaldos-env/<proyecto-vercel>.env` (600). Si un
+   backapp no tiene `.env`, restáuralo de ese respaldo antes de pedirle nada a Diego.
 9. **UI profesional, sin excepciones.** Lee `references/ui-profesional.md` antes de la Fase 5. En resumen:
    - **Menú siempre a pantalla completa**, con transiciones y animaciones de entrada y salida (enlaces escalonados,
      hamburguesa que se vuelve X, scroll bloqueado).
