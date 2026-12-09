@@ -131,16 +131,16 @@ watch(activo, async (i) => {
       @keydown.up.prevent="abrir"
     >
       <span :class="{ 'select__placeholder': !seleccionada }">{{ seleccionada?.label ?? placeholder }}</span>
-      <i class="fa-solid fa-chevron-down select__chevron"></i>
+      <i class="fa-solid fa-chevron-down select__chevron" aria-hidden="true"></i>
     </button>
     <Transition name="rise">
-      <p v-if="error" class="field__error"><i class="fa-solid fa-circle-exclamation"></i> {{ error }}</p>
+      <p v-if="error" class="field__error"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> {{ error }}</p>
     </Transition>
 
     <BasePopover :open="abierto" :anchor="trigger" :title="label || placeholder" @close="cerrar(false)">
       <div class="select__panel" @keydown="alTeclear">
         <div v-if="conBusqueda" class="select__search">
-          <i class="fa-solid fa-magnifying-glass"></i>
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
           <input ref="buscador" v-model="query" type="text" placeholder="Buscar…" aria-label="Buscar opción" />
         </div>
         <ul
