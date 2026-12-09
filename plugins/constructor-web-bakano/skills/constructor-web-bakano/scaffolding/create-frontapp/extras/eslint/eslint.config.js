@@ -27,12 +27,12 @@ export default [
   },
   {
     // ── La regla de las 300 líneas ────────────────────────────────────
-    // Un .vue que pasa de 300 líneas casi siempre está haciendo dos cosas.
-    // La salida no es partirlo en dos archivos de 290: es sacar la lógica
-    // a un composable y quedarse con un componente que solo compone.
-    files: ['**/*.vue'],
+    // Ningún archivo pasa de 300 líneas contando todo: script setup, template,
+    // style, comentarios y líneas en blanco. Un archivo así hace dos cosas: se
+    // saca la lógica a un composable y queda un componente que solo compone.
+    files: ['**/*.vue', '**/*.ts', '**/*.js'],
     rules: {
-      'max-lines': ['error', { max: 300, skipBlankLines: true, skipComments: true }],
+      'max-lines': ['error', { max: 300, skipBlankLines: false, skipComments: false }],
     },
   },
   {
