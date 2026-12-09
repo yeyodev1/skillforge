@@ -17,6 +17,7 @@ O descarga el [ZIP desde Releases](https://github.com/yeyodev1/skillforge/releas
 
 | Qué | Para qué |
 |---|---|
+| MCP de **ui-skills** (opcional) | Skills de Vue, GSAP, Three.js, accesibilidad y pulido: `claude mcp add --transport http --scope user ui-skills https://www.ui-skills.com/mcp` |
 | Node 20 o superior | Los generadores `create-backapp` y `create-frontapp` **vienen incluidos** en la skill (`scaffolding/`), sin dependencias. Si los tienes enlazados con `npm link`, usa esos |
 | MCP de **MongoDB Atlas** con service account | Crear proyecto, cluster, usuario y access list |
 | MCP de **Google Drive** | Leer la carpeta de contenido del cliente |
