@@ -194,6 +194,14 @@ contenido, órdenes, alumnos y accesos).
 - Crea un skeleton con la forma exacta de cada tarjeta o lista (`ProductCardSkeleton.vue`…) con `BaseSkeleton`.
 - Panel admin: cada módulo (productos, contenido, órdenes, alumnos, accesos) como hija de `/admin`, con su entrada
   en `src/config/admin.ts`. Listas en tarjetas en móvil y tabla desde `md`, con búsqueda, filtros y paginación.
+- **Skills de UI por MCP (ui-skills.com).** Si existen las tools `mcp__ui-skills__*`, antes de construir trae con
+  `get_skill` las que aplican y síguelas: `vuejs-ai/vue-best-practices`, `vuejs-ai/vue-pinia-best-practices` y
+  `vuejs-ai/vue-router-best-practices` siempre; `mengto/gsap` y `mengto/gsap-scrolltrigger-storytelling` con
+  `--gsap`; `mengto/threejs` (y las `cloudai-x/threejs-*` que toque) con `--three`; `mengto/landing-page` o
+  `mengto/pricing-page` si hay esas páginas. Antes de la Fase 8, pasa `ibelick/baseline-ui`,
+  `ibelick/fixing-accessibility`, `ibelick/fixing-motion-performance`, `ibelick/fixing-metadata` y
+  `vercel-labs/web-design-guidelines` sobre el frontapp. Las reglas de esta skill mandan si alguna choca
+  (por ejemplo, nada de Tailwind ni CSS Grid). Si el MCP no está, sigue sin él.
 - Cada vista con datos: skeleton mientras carga, estado vacío y estado de error.
 - Revisa cada vista a 360 px antes que en desktop. Verificación: `pnpm build`, recorrido en navegador y el checklist
   de `references/ui-profesional.md`.
