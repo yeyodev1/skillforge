@@ -17,14 +17,14 @@ const features = [
       <div class="hero__actions">
         <RouterLink to="/login" class="btn btn--primary">Empezar</RouterLink>
         <a v-if="site.whatsapp" :href="whatsappLink()" class="btn btn--ghost" target="_blank" rel="noopener">
-          <i class="fa-brands fa-whatsapp"></i> Escríbenos
+          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Escríbenos
         </a>
       </div>
     </section>
 
     <section id="nosotros" class="features">
       <article v-for="feature in features" :key="feature.title" class="feature">
-        <span class="feature__icon"><i :class="feature.icon"></i></span>
+        <span class="feature__icon"><i :class="feature.icon" aria-hidden="true"></i></span>
         <h3 class="feature__title">{{ feature.title }}</h3>
         <p class="feature__text">{{ feature.text }}</p>
       </article>
