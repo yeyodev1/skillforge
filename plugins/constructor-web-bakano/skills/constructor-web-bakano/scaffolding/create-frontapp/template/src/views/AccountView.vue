@@ -31,7 +31,7 @@ function logout() {
     </dl>
 
     <button class="btn btn--ghost" @click="logout">
-      <i class="fa-solid fa-right-from-bracket"></i> Cerrar sesión
+      <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Cerrar sesión
     </button>
   </section>
 </template>
