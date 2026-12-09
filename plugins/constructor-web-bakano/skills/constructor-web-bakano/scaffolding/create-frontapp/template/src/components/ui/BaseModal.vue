@@ -22,7 +22,7 @@ useBodyScroll(toRef(props, 'open'))
       <div v-if="open" class="modal" @click.self="emit('cancel')">
         <div class="modal__box" role="dialog" aria-modal="true" :aria-label="title">
           <span class="modal__icon" :class="{ 'modal__icon--danger': danger }">
-            <i :class="danger ? 'fa-solid fa-triangle-exclamation' : 'fa-solid fa-circle-question'"></i>
+            <i :class="danger ? 'fa-solid fa-triangle-exclamation' : 'fa-solid fa-circle-question'" aria-hidden="true"></i>
           </span>
           <h3 class="modal__title">{{ title }}</h3>
           <p v-if="message" class="modal__message">{{ message }}</p>
