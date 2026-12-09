@@ -49,7 +49,7 @@ async function submit() {
 
       <Transition name="rise">
         <p v-if="error" class="login__error">
-          <i class="fa-solid fa-circle-exclamation"></i> {{ error }}
+          <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> {{ error }}
         </p>
       </Transition>
 
