@@ -180,6 +180,14 @@ Producción usa **exactamente** el `.env` del backapp. Nunca escribas variables 
 4. Frontapp: `VITE_API_BASE_URL` con la URL de producción del backapp en su `.env`, súbela con el mismo script y
    `vercel --prod --yes`.
 5. Si cambias una variable después: edítala en el `.env` del backapp, vuelve a correr el script y redeploya.
+6. **Base de producción:** para revisar o corregir datos (sembrar el admin, cargar productos, arreglar documentos) usa
+   `mongosh "$(grep -m1 '^DB_URI=' <backapp>/.env | cut -d= -f2- | tr -d '"')" --quiet --eval '…'`, sin imprimir el
+   URI. Antes de algo masivo o destructivo, respalda con `mongodump --uri "…" --out ~/respaldos-mongo/<cliente>-<fecha>`.
+7. **Auditoría SEO en producción:** con la URL pública ya arriba, corre la skill `seo-geo-aeo` (Quick Audit) sobre
+   el dominio, corrige lo crítico que dependa del código (title y description por ruta, Open Graph, `robots.txt`,
+   `sitemap.xml`, JSON-LD de la organización y de los productos, encabezados, textos alternativos) y redeploya.
+   El reporte `.docx` y `.pdf` queda en `./seo-audits/`; pásale la ruta a Diego. Si la skill no está instalada,
+   usa `ibelick/fixing-metadata` del MCP de ui-skills.
 
 ## Fase 4: backend
 
@@ -260,7 +268,9 @@ Antes de avisar, comprueba y reporta cada punto con su resultado real:
   menú a pantalla completa animado y skeletons en cada vista con datos, comprobados a 360 px;
   ningún `.vue` pasa de 300 líneas; `git status` limpio en ambos repos; `.env` sin versionar.
 
-El mensaje final incluye: rutas de los repos, URL local, credenciales del admin y del alumno demo (el usuario las
+- `/api/health` en producción responde `"db":"connected"` y la auditoría SEO no deja críticos abiertos.
+
+El mensaje final incluye: rutas de los repos, URL local, URL de producción, puntajes SEO/GEO/AEO, credenciales del admin y del alumno demo (el usuario las
 necesita para entrar), qué quedó cargado, y la lista de **pendientes del lado del cliente**: dominio y URL de respuesta
 en Payphone Developer, llave de Token Authentication de Bunny, dominio verificado en Resend, contenido faltante.
 
