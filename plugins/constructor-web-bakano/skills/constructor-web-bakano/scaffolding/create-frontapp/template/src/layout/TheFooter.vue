@@ -22,10 +22,10 @@ const year = new Date().getFullYear()
       <div class="footer__col">
         <h4 class="footer__heading">Contacto</h4>
         <a :href="`mailto:${site.email}`">
-          <i class="fa-solid fa-envelope"></i> {{ site.email }}
+          <i class="fa-solid fa-envelope" aria-hidden="true"></i> {{ site.email }}
         </a>
         <a v-if="site.whatsapp" :href="whatsappLink()" target="_blank" rel="noopener">
-          <i class="fa-brands fa-whatsapp"></i> WhatsApp
+          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp
         </a>
       </div>
     </div>
