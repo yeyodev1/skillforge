@@ -35,6 +35,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ### Key Patterns
 
 - **Env:** solo `src/config/env.ts` lee `process.env`. No lo leas en otro archivo.
+- **El `.env` de este backapp es la fuente de verdad** del `DB_URI` y de todas las credenciales, en local y en
+  producción. No inventes ni cambies el `DB_URI`. A Vercel se suben desde este `.env` (con la skill
+  constructor-web-bakano: `scripts/subir-env-vercel.sh .`) y luego `vercel --prod --yes`; verifica que
+  `/api/health` responda `"db":"connected"`.
 - **Errores:** `throw new CustomError("Mensaje en español", 404)`; `globalErrorHandler` responde `{ message }` y avisa a Slack en 5xx.
 - **Auth:** `authMiddleware` verifica el Bearer y deja `req.user` (`AuthRequest`). Gates de rol van después (`adminMiddleware`).
 - **Respuestas:** cuerpo desnudo (`res.json(item)`), paginación `{ items, total, page, pages }`, login `{ token, user }`.

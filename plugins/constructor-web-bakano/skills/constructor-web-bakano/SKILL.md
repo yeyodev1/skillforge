@@ -41,7 +41,11 @@ No te saltes fases ni las reordenes.
 7. **Convenciones de cada repo.** Manda el `CLAUDE.md` que deja cada CLI: backapp con comillas dobles y punto y coma,
    capas routes → controllers → services → models, `CustomError` en español; frontapp con `<script setup lang="ts">`,
    sin punto y coma, comillas simples, máximo 300 líneas por `.vue`, copy en `src/config/site.ts`, sin librerías UI ni Tailwind.
-8. **UI profesional, sin excepciones.** Lee `references/ui-profesional.md` antes de la Fase 5. En resumen:
+8. **El `.env` del backapp es la única fuente de verdad.** El `DB_URI` y todas las credenciales se leen del
+   `.env` del backapp, en local y en producción. Nunca inventes, cambies ni dupliques un `DB_URI`: si ya hay uno
+   que no apunta a `localhost`, ese es el que se usa (Diego usa la misma base en varios proyectos). Para
+   producción, las variables se suben a Vercel desde ese mismo `.env` con `scripts/subir-env-vercel.sh`.
+9. **UI profesional, sin excepciones.** Lee `references/ui-profesional.md` antes de la Fase 5. En resumen:
    - **Menú siempre a pantalla completa**, con transiciones y animaciones de entrada y salida (enlaces escalonados,
      hamburguesa que se vuelve X, scroll bloqueado).
    - **Nunca controles nativos:** ni `<select>`, ni `<input type="date">` / `time` / `datetime-local`. Siempre
@@ -54,7 +58,7 @@ No te saltes fases ni las reordenes.
      y plegable en escritorio, a pantalla completa en móvil). Cada módulo se suma en `src/config/admin.ts`.
    - `create-frontapp` ya trae todo esto hecho (menú, `BaseSelect`, `BaseDatePicker`, `BaseTimePicker`,
      `BaseCheckbox`, `BaseSwitch`, `BaseSkeleton`, `AdminLayout`): se usan, no se reinventan.
-9. **Avisa al terminar.** El usuario queda esperando: cierra con el reporte de la Fase 8.
+10. **Avisa al terminar.** El usuario queda esperando: cierra con el reporte de la Fase 8.
 
 ## Fase 0: leer el brief y armar la ficha
 
@@ -134,9 +138,13 @@ node "$SKILL_DIR/scaffolding/create-frontapp/bin/create-frontapp.js" <cliente> -
 `https://dev-<proyecto>-front.bakano.ec` entra sin tocar nada. El dominio de producción entra por `--domain`; cualquier
 otro origen va en `CORS_ORIGINS` del `.env`, separado por comas.
 
-## Fase 2: MongoDB Atlas por MCP
+## Fase 2: base de datos (`DB_URI` del `.env` del backapp)
 
-Sigue `references/atlas-mongo.md`. Resumen: proyecto nuevo en Atlas con el nombre del cliente → cluster gratuito →
+**Primero mira el `.env` del backapp.** Si el usuario pegó un `DB_URI` o el `.env` ya trae uno que no apunta a
+`localhost`/`127.0.0.1`, **ese es el definitivo**: no crees nada en Atlas, no lo cambies y sigue a la verificación.
+Lo mismo si Diego dice que use "el de siempre": pídele el `DB_URI` una vez y escríbelo en el `.env` del backapp.
+
+Solo si no hay ninguno (o es el de Mongo local que deja el CLI), crea la base en Atlas: sigue `references/atlas-mongo.md`. Resumen: proyecto nuevo en Atlas con el nombre del cliente → cluster gratuito →
 usuario de base de datos con contraseña generada → access list `0.0.0.0/0` (Vercel no tiene IPs fijas, por eso
 "desde cualquier IP") → connection string → `DB_URI` escrito en el `.env` del backapp.
 
@@ -158,6 +166,20 @@ Escribe en el `.env` del backapp todo lo recibido y replica **solo los nombres**
 | Resend | `RESEND_API_KEY`, `RESEND_FROM_EMAIL` |
 
 En el frontapp solo va `VITE_API_BASE_URL`. Todo `VITE_*` queda expuesto en el navegador: ahí nunca va un secreto.
+
+## Despliegue a producción (Vercel)
+
+Producción usa **exactamente** el `.env` del backapp. Nunca escribas variables a mano en el dashboard.
+
+1. Backapp: `vercel link --yes` (si no tiene `.vercel/`) y `vercel git connect --yes` para que cada push despliegue.
+2. Ajusta en el `.env` del backapp lo que cambia en producción (`FRONTEND_URL`, `CORS_ORIGINS` con el dominio real) y
+   sube todo: `"$SKILL_DIR/scripts/subir-env-vercel.sh" <ruta-del-backapp>` (production y preview; nunca imprime
+   valores; se salta `PORT` y `NODE_ENV`).
+3. `vercel --prod --yes` y verifica: `curl https://<backapp>/api/health` debe responder `"db":"connected"`. Si dice
+   `disconnected`, revisa que el `DB_URI` subido sea el del `.env` y que Atlas permita `0.0.0.0/0`.
+4. Frontapp: `VITE_API_BASE_URL` con la URL de producción del backapp en su `.env`, súbela con el mismo script y
+   `vercel --prod --yes`.
+5. Si cambias una variable después: edítala en el `.env` del backapp, vuelve a correr el script y redeploya.
 
 ## Fase 4: backend
 

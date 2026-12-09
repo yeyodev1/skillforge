@@ -57,7 +57,7 @@ O descarga el [ZIP desde Releases](https://github.com/yeyodev1/skillforge/releas
 - 🚫 **Cero `display: grid`**: todo el layout es flexbox.
 - 🧩 **Un commit por archivo**, en `main`, con mensajes en español.
 - 🤖 **Subagentes en paralelo** para backend, frontend, admin y contenido.
-- 🔑 **Secretos solo en `.env`**.
+- 🔑 **El `.env` del backapp manda**: el `DB_URI` y las credenciales salen de ahí, en local y en producción (`scripts/subir-env-vercel.sh` las sube a Vercel).
 - 📐 Máximo 300 líneas por `.vue`, sin librerías UI ni Tailwind.
 
 ## 📚 Referencias incluidas
