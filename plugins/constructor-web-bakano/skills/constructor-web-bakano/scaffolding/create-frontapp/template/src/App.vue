@@ -1,11 +1,18 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
 import TheHeader from '@/layout/TheHeader.vue'
 import TheFooter from '@/layout/TheFooter.vue'
 import ToastList from '@/components/ui/ToastList.vue'
+
+// El panel de administración trae su propio layout (sidebar): sin header ni footer públicos.
+const route = useRoute()
+const esAdmin = computed(() => route.matched.some((r) => r.meta.layout === 'admin'))
 </script>
 
 <template>
-  <div class="app">
+  <RouterView v-if="esAdmin" />
+  <div v-else class="app">
     <TheHeader />
     <main class="app__main">
       <RouterView v-slot="{ Component }">
@@ -15,8 +22,8 @@ import ToastList from '@/components/ui/ToastList.vue'
       </RouterView>
     </main>
     <TheFooter />
-    <ToastList />
   </div>
+  <ToastList />
 </template>
 
 <style scoped lang="scss">
