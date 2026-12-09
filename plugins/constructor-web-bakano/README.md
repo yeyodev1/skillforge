@@ -48,6 +48,8 @@ O descarga el [ZIP desde Releases](https://github.com/yeyodev1/skillforge/releas
 
 - 📱 **Mobile first**: se diseña a 360 px y se escala hacia arriba.
 - 🍔 **Menú a pantalla completa** con transiciones y animaciones de entrada y salida.
+- 🗂️ **Panel de administración siempre con sidebar**: fijo y plegable en escritorio, a pantalla completa en móvil.
+- 🧰 **Componentes incluidos**: `BaseSelect`, `BaseDatePicker`, `BaseTimePicker`, `BaseCheckbox`, `BaseSwitch`, `BaseSkeleton` y muestrario en `/ui`.
 - 🎛️ **Cero controles nativos**: nada de `<select>` ni inputs de fecha; componentes propios con los estilos de la marca.
 - 💀 **Skeleton loading siempre**, con estado vacío y de error en cada vista.
 - ✨ **GSAP** para animación y **three.js** para 3D (`--gsap`, `--three`), cargado diferido y respetando "reducir movimiento".
