@@ -20,6 +20,7 @@ O descarga el [ZIP desde Releases](https://github.com/yeyodev1/skillforge/releas
 | DaVinci Resolve Studio + su MCP | armar y renderizar el timeline | conectar el MCP de DaVinci Resolve en Claude Code |
 | FFmpeg | audio y cortes | `brew install ffmpeg` |
 | uv | DeepFilterNet, librosa | `brew install uv` |
+| DeepFilterNet | limpiar la voz | `uv tool install --python 3.11 deepfilternet --with "torch==2.0.1" --with "torchaudio==2.0.2"` |
 | WhisperX | transcripción local | plugin `watch` o `uv tool install whisperx` |
 | Node.js | Remotion | `brew install node` |
 | Xcode CLT | recorte de persona (Apple Vision) | `xcode-select --install` |

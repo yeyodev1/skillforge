@@ -75,14 +75,16 @@ button {
   cursor: pointer;
 }
 
+// Campos de texto. Selects, fechas y horas NO son nativos: usar BaseSelect,
+// BaseDatePicker y BaseTimePicker de src/components/ui.
 input,
-select,
-textarea {
+textarea,
+.field__control {
   font: inherit;
   // Mínimo 16px: con menos, iOS hace zoom a la página al tocar el campo.
   font-size: max(1rem, 1em);
-  // Sin esto un control con ancho intrínseco (date) se sale de su contenedor flex.
   min-width: 0;
+  min-height: 3rem;
   color: $ink;
   background: $surface;
   border: 1px solid $line;
@@ -100,21 +102,43 @@ textarea {
   }
 }
 
-// iOS Safari ignora width:100% en date/time (usa su ancho nativo y se sale de la
-// tarjeta) y los colapsa cuando están vacíos. appearance:none los vuelve cajas normales.
-input[type='date'],
-input[type='time'],
-input[type='datetime-local'] {
-  -webkit-appearance: none;
-  appearance: none;
-  display: block;
-  min-height: 3rem;
-  text-align: left;
+textarea {
+  min-height: 7rem;
+  resize: vertical;
 }
 
-input::-webkit-date-and-time-value {
-  text-align: left;
-  min-height: 1.5em;
+input[type='checkbox'],
+input[type='radio'] {
+  min-height: 0;
+}
+
+// Envoltura común de todos los campos: label arriba, control y error debajo.
+.field {
+  @include flex(column, stretch, flex-start, 0.4rem);
+  min-width: 0;
+
+  &__label {
+    margin-bottom: 0;
+  }
+
+  &__error {
+    @include flex(row, center, flex-start, 0.4rem);
+    font-size: $text-xs;
+    font-weight: 500;
+    color: $danger;
+  }
+
+  &--error :is(input, textarea, .field__control) {
+    border-color: $danger;
+
+    &:focus {
+      box-shadow: 0 0 0 3px rgba($danger, 0.15);
+    }
+  }
+
+  &--disabled {
+    opacity: 0.5;
+  }
 }
 
 label {
@@ -183,6 +207,10 @@ label {
     color: $surface;
   }
 
+  &:active {
+    transform: scale(0.98);
+  }
+
   &:disabled {
     opacity: 0.45;
     pointer-events: none;
@@ -222,13 +250,23 @@ label {
   transform: translateY(14px);
 }
 
-.page-enter-active,
-.page-leave-active {
-  transition: opacity 0.25s ease;
+.page-enter-active {
+  transition:
+    opacity 0.35s ease,
+    transform 0.45s $ease;
 }
-.page-enter-from,
+.page-leave-active {
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+}
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(12px);
+}
 .page-leave-to {
   opacity: 0;
+  transform: translateY(-6px);
 }
 
 @include reduced-motion {

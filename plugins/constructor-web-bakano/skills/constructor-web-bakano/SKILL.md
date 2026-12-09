@@ -50,6 +50,10 @@ No te saltes fases ni las reordenes.
    - **Skeleton loading siempre:** toda vista que espera datos muestra skeletons con la forma del contenido real,
      nunca un spinner solo ni "Cargando…". Además, estado vacío y estado de error.
    - Transición entre rutas, microinteracciones, modales animados y `prefers-reduced-motion` respetado.
+   - **Panel de administración siempre con sidebar:** todo vive bajo `/admin` dentro de `AdminLayout` (sidebar fijo
+     y plegable en escritorio, a pantalla completa en móvil). Cada módulo se suma en `src/config/admin.ts`.
+   - `create-frontapp` ya trae todo esto hecho (menú, `BaseSelect`, `BaseDatePicker`, `BaseTimePicker`,
+     `BaseCheckbox`, `BaseSwitch`, `BaseSkeleton`, `AdminLayout`): se usan, no se reinventan.
 9. **Avisa al terminar.** El usuario queda esperando: cierra con el reporte de la Fase 8.
 
 ## Fase 0: leer el brief y armar la ficha
@@ -184,9 +188,12 @@ contenido, órdenes, alumnos y accesos).
 
 - Identidad desde la web de referencia: paleta en `colorVariables.module.scss`, fuentes en `index.html`, copy en `site.ts`.
 - La Cajita de Pagos se monta con estilos propios: contenedor, encabezado y resumen del pedido son nuestros, en SCSS.
-- Antes de la primera vista, crea los componentes base de `references/ui-profesional.md`: menú a pantalla completa
-  en `TheHeader.vue`, `BaseSelect`, `BaseDatePicker`, `BaseSkeleton` y los skeletons de cada tarjeta o lista, y la
-  transición entre rutas en `App.vue`. Las vistas se construyen encima de ellos, no al revés.
+- La plantilla ya trae el menú a pantalla completa, los campos propios (`BaseSelect`, `BaseDatePicker`,
+  `BaseTimePicker`, `BaseCheckbox`, `BaseSwitch`), `BaseSkeleton`, la transición entre rutas y el panel `/admin`
+  con sidebar. Ajusta la marca, revisa `/ui` en desarrollo a 360 px y construye las vistas encima.
+- Crea un skeleton con la forma exacta de cada tarjeta o lista (`ProductCardSkeleton.vue`…) con `BaseSkeleton`.
+- Panel admin: cada módulo (productos, contenido, órdenes, alumnos, accesos) como hija de `/admin`, con su entrada
+  en `src/config/admin.ts`. Listas en tarjetas en móvil y tabla desde `md`, con búsqueda, filtros y paginación.
 - Cada vista con datos: skeleton mientras carga, estado vacío y estado de error.
 - Revisa cada vista a 360 px antes que en desktop. Verificación: `pnpm build`, recorrido en navegador y el checklist
   de `references/ui-profesional.md`.

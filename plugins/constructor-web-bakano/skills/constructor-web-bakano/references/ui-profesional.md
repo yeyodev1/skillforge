@@ -35,7 +35,8 @@ En móvil el menú **nunca** es un dropdown pequeño ni un drawer a medias: es u
 Nunca `<select>`, nunca `<input type="date">`, `type="time"`, `type="datetime-local"`, `type="month"`,
 `type="week"` ni `type="color"`. Su apariencia la decide el sistema operativo y rompe la identidad de la página.
 
-Crea en `src/components/ui/` componentes propios con los tokens de la marca:
+`create-frontapp` (0.3+) ya los trae hechos en `src/components/ui/`; úsalos. Si el proyecto es más viejo, créalos
+con estas características:
 
 | Componente | Reemplaza a | Debe tener |
 |---|---|---|
@@ -65,7 +66,20 @@ Ninguna vista que espere datos muestra un spinner solo, un texto "Cargando…" n
 - Imágenes: contenedor con `aspect-ratio` fijo y fondo skeleton hasta que la imagen carga.
 - Con "reducir movimiento", el skeleton queda estático (sin brillo).
 
-## 5. Acabado profesional
+## 5. Panel de administración: siempre con sidebar
+
+- Todo lo de administración vive bajo `/admin`, como rutas hijas de `layout/admin/AdminLayout.vue`, con
+  `meta.requiresAdmin`. Nunca una vista de admin con el header público.
+- Escritorio: sidebar fijo a la izquierda (264 px), plegable a solo iconos (80 px) y la preferencia se recuerda.
+  Grupos de navegación con título, ícono por módulo, indicador del activo, y abajo "Ver sitio", usuario y salir.
+- Móvil: barra superior con hamburguesa y título de la vista; el sidebar se abre a pantalla completa, con los
+  enlaces entrando escalonados, foco atrapado y scroll bloqueado.
+- Cada módulo nuevo se agrega en `src/config/admin.ts` y en el router. Vistas en `src/views/admin/`.
+- Listas: tarjetas en móvil, tabla desde `md`; búsqueda, filtros con `BaseSelect`, paginación, skeleton, vacío y
+  error. Acciones de la vista en la barra superior con `<Teleport defer to="#admin-acciones">`.
+- Resumen con métricas en tarjetas (`AdminDashboardView.vue` es el patrón).
+
+## 6. Acabado profesional
 
 - **Un solo sistema:** espaciados, radios, sombras y tipografías salen de los tokens de `src/styles/`. Nada de valores
   sueltos inventados en un componente.
@@ -86,7 +100,7 @@ Ninguna vista que espere datos muestra un spinner solo, un texto "Cargando…" n
   `--three`): solo cuando aporta (marcas tech, producto, gaming), cargado diferido y nunca tapando el texto.
 - Respeta siempre `prefers-reduced-motion`.
 
-## 6. Checklist antes de dar el frontend por terminado
+## 7. Checklist antes de dar el frontend por terminado
 
 - [ ] A 360 px: sin scroll horizontal, áreas táctiles de 44 px, texto legible.
 - [ ] Menú a pantalla completa con animación de apertura y cierre, scroll bloqueado y foco correcto.
@@ -94,4 +108,5 @@ Ninguna vista que espere datos muestra un spinner solo, un texto "Cargando…" n
 - [ ] Cada vista con datos tiene skeleton, estado vacío y estado de error.
 - [ ] Transición entre rutas y microinteracciones en botones, tarjetas y enlaces.
 - [ ] Modales y selectores como hojas inferiores en móvil.
+- [ ] Panel admin dentro de `AdminLayout`, con sidebar en escritorio y a pantalla completa en móvil.
 - [ ] `prefers-reduced-motion` probado (DevTools → Rendering → Emulate).

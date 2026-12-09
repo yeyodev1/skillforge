@@ -16,6 +16,7 @@ Los scripts están en `scripts/` dentro de esta skill. Se corren **desde la carp
 | DaVinci Resolve Studio + MCP de DaVinci Resolve | armar y renderizar el timeline | instalar Resolve y conectar su MCP en Claude Code |
 | FFmpeg | audio, cortes, previews | `brew install ffmpeg` |
 | uv | DeepFilterNet, librosa, AST sin ensuciar el sistema | `brew install uv` |
+| DeepFilterNet | limpieza de voz | `uv tool install --python 3.11 deepfilternet --with "torch==2.0.1" --with "torchaudio==2.0.2"` (si falta, `voz.sh` lo corre con `uvx` y esas versiones) |
 | WhisperX | transcripción local con palabras | viene con el plugin `watch` (`~/.cache/watch/whisperx-venv`) o `uv tool install whisperx` |
 | Node.js LTS + Remotion | gráficas | `brew install node` |
 | Xcode Command Line Tools | `swift` para recortar a la persona | `xcode-select --install` |
@@ -47,7 +48,7 @@ Renombrar los clips del celular a `crudo/cNNNN.mov` (NNNN = número de IMG_NNNN)
 
 ## 3. Voz limpia
 
-`scripts/voz.sh NNNN` por clip: DeepFilterNet (con `uvx`) + EQ de voz, de-esser, compresor, y −14 LUFS → `crudo/voz/lNNNN.wav`.
+`scripts/voz.sh NNNN` por clip: DeepFilterNet (`deepFilter` instalado o, si falta, `uvx` con Python 3.11) + EQ de voz, de-esser, compresor, y −14 LUFS → `crudo/voz/lNNNN.wav`.
 
 ## 4. Cortes por palabra (plan.py)
 

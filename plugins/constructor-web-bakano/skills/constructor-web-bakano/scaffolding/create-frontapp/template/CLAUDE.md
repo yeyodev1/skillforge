@@ -48,6 +48,35 @@ Si vite sirve código viejo tras un cambio grande: `rm -rf node_modules/.vite &&
   `:active`, `:focus-visible`), modales animados que en móvil son hojas inferiores, toasts para feedback, nunca
   `alert` ni `confirm`. Respeta siempre `prefers-reduced-motion`.
 
+## Componentes que ya vienen hechos (úsalos, no los reinventes)
+
+| Archivo | Qué es |
+|---|---|
+| `layout/TheHeader.vue` + `layout/TheMenu.vue` | Header y menú a pantalla completa animado (círculo que se expande, enlaces escalonados, foco atrapado) |
+| `components/ui/BaseSelect.vue` | Select propio: `v-model`, `options: { value, label, hint?, disabled? }[]`, búsqueda automática con más de 8 opciones, teclado completo |
+| `components/ui/BaseDatePicker.vue` | Calendario propio: `v-model` `YYYY-MM-DD`, `min`, `max`, `:bloquear="(iso) => boolean"`, semana desde el lunes |
+| `components/ui/BaseTimePicker.vue` | Hora: `v-model` `HH:mm`, `desde`, `hasta`, `paso` (min) |
+| `components/ui/BaseCheckbox.vue` / `BaseSwitch.vue` | `v-model` booleano, texto en el slot |
+| `components/ui/BaseSkeleton.vue` | `variant: 'rect' \| 'text' \| 'circle'`, `width`, `height`, `radius`, `lines` |
+| `components/ui/BasePopover.vue` | Panel flotante: hoja inferior en móvil, anclado en escritorio. Base de select y calendario |
+| `components/ui/BaseModal.vue` / `ToastList.vue` | Confirmaciones y avisos |
+| `layout/admin/AdminLayout.vue` + `AdminSidebar.vue` | Layout del panel: sidebar fijo y plegable en escritorio, a pantalla completa en móvil |
+| `composables/useFocusTrap.ts`, `useMediaQuery.ts`, `useBodyScroll.ts`, `useCalendar.ts` | Lógica compartida |
+
+Todos los campos usan la envoltura `.field` (label, control, `error`). En desarrollo, `/ui` muestra todos los
+componentes para revisar la marca a 360 px; esa ruta no existe en producción.
+
+## Panel de administración: siempre con sidebar
+
+- Todo lo de administración vive bajo `/admin`, como rutas hijas de `AdminLayout` (`meta.requiresAdmin`).
+  Nunca una vista de admin suelta con el header público.
+- Cada módulo nuevo (productos, órdenes, alumnos, accesos…) se agrega en `src/config/admin.ts` con su ícono y
+  grupo, y como hija de `/admin` en el router.
+- Vistas de admin en `src/views/admin/`. Listas como tarjetas en móvil y como tabla desde `md`, con búsqueda,
+  filtros (con `BaseSelect`), paginación, skeleton, estado vacío y error. Las acciones de la vista van en la
+  barra superior con `<Teleport defer to="#admin-acciones">`.
+- Formularios de crear y editar en una hoja lateral o una página propia, nunca en `prompt()`.
+
 ## Estilos: la trampa de `additionalData`
 
 `vite.config.ts` antepone `@/styles/index.scss` a **cada** bloque `<style lang="scss">`.

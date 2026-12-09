@@ -21,6 +21,24 @@ const routes: Array<RouteRecordRaw> = [
     component: () => import('@/views/AccountView.vue'),
     meta: { title: 'Mi cuenta', requiresAuth: true },
   },
+  // Panel de administración: todo vive dentro de AdminLayout (sidebar + barra superior).
+  {
+    path: '/admin',
+    component: () => import('@/layout/admin/AdminLayout.vue'),
+    meta: { requiresAuth: true, requiresAdmin: true, layout: 'admin' },
+    children: [
+      {
+        path: '',
+        name: 'AdminDashboard',
+        component: () => import('@/views/admin/AdminDashboardView.vue'),
+        meta: { title: 'Resumen' },
+      },
+    ],
+  },
+  // Muestrario de componentes: solo en desarrollo, no llega al build de producción.
+  ...(import.meta.env.DEV
+    ? [{ path: '/ui', name: 'UiKit', component: () => import('@/views/UiKitView.vue'), meta: { title: 'Componentes' } }]
+    : []),
   {
     path: '/:pathMatch(.*)*',
     name: 'NotFound',
@@ -44,13 +62,17 @@ const router = createRouter({
 router.beforeEach(async (to) => {
   const userStore = useUserStore()
 
-  if (to.meta.requiresAuth || to.meta.guestOnly) {
+  if (to.meta.requiresAuth || to.meta.requiresAdmin || to.meta.guestOnly) {
     // La sesión se verifica contra el API una sola vez por carga.
     await userStore.restore()
   }
 
   if (to.meta.requiresAuth && !userStore.isAuthenticated) {
     return { name: 'Login', query: { next: to.fullPath }, replace: true }
+  }
+
+  if (to.meta.requiresAdmin && !userStore.isAdmin) {
+    return { name: 'Home', replace: true }
   }
 
   if (to.meta.guestOnly && userStore.isAuthenticated) {
