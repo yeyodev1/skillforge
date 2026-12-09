@@ -17,6 +17,8 @@ O descarga el [ZIP desde Releases](https://github.com/yeyodev1/skillforge/releas
 
 | Qué | Para qué |
 |---|---|
+| Skill **seo-geo-aeo** (opcional) | Auditoría SEO/GEO/AEO del sitio en producción con reporte DOCX y PDF: [SNLabat/SEO-GEO-AEO-Skill](https://github.com/SNLabat/SEO-GEO-AEO-Skill) en `~/.claude/skills/seo-geo-aeo/` |
+| `mongosh` y `mongodump` | Revisar y respaldar la base de producción (`brew install mongosh`; las database tools desde mongodb.com) |
 | MCP de **ui-skills** (opcional) | Skills de Vue, GSAP, Three.js, accesibilidad y pulido: `claude mcp add --transport http --scope user ui-skills https://www.ui-skills.com/mcp` |
 | Node 20 o superior | Los generadores `create-backapp` y `create-frontapp` **vienen incluidos** en la skill (`scaffolding/`), sin dependencias. Si los tienes enlazados con `npm link`, usa esos |
 | MCP de **MongoDB Atlas** con service account | Crear proyecto, cluster, usuario y access list |
