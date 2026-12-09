@@ -24,7 +24,7 @@ function salir() {
       <span class="side__logo">{{ site.name.charAt(0) }}</span>
       <span class="side__name">{{ site.name }}</span>
       <button v-if="!movil" class="side__toggle" :aria-label="plegada ? 'Expandir menú' : 'Plegar menú'" @click="emit('plegar')">
-        <i class="fa-solid fa-angles-left"></i>
+        <i class="fa-solid fa-angles-left" aria-hidden="true"></i>
       </button>
     </div>
 
@@ -41,7 +41,7 @@ function salir() {
           exact-active-class="side__link--activo"
           @click="emit('navegar')"
         >
-          <i :class="item.icon"></i>
+          <i :class="item.icon" aria-hidden="true"></i>
           <span>{{ item.label }}</span>
         </RouterLink>
       </div>
@@ -49,7 +49,7 @@ function salir() {
 
     <div class="side__foot">
       <RouterLink to="/" class="side__link" :title="plegada ? 'Ver sitio' : undefined">
-        <i class="fa-solid fa-arrow-up-right-from-square"></i><span>Ver sitio</span>
+        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span>Ver sitio</span>
       </RouterLink>
       <div class="side__user">
         <span class="side__avatar">{{ (userStore.user?.name || userStore.user?.email || '?').charAt(0).toUpperCase() }}</span>
@@ -58,7 +58,7 @@ function salir() {
           <small>{{ userStore.user?.email }}</small>
         </span>
         <button class="side__out" aria-label="Cerrar sesión" title="Cerrar sesión" @click="salir">
-          <i class="fa-solid fa-right-from-bracket"></i>
+          <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
         </button>
       </div>
     </div>
