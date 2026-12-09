@@ -77,6 +77,13 @@ componentes para revisar la marca a 360 px; esa ruta no existe en producción.
   barra superior con `<Teleport defer to="#admin-acciones">`.
 - Formularios de crear y editar en una hoja lateral o una página propia, nunca en `prompt()`.
 
+## Skills de UI (MCP ui-skills)
+
+Si están las tools `mcp__ui-skills__*`, usa `get_skill` antes de tocar la UI: `vuejs-ai/vue-best-practices`,
+`vuejs-ai/vue-pinia-best-practices`, `vuejs-ai/vue-router-best-practices`, `mengto/gsap`, `mengto/threejs`, y al
+cerrar un cambio visual `ibelick/baseline-ui`, `ibelick/fixing-accessibility` y `ibelick/fixing-motion-performance`.
+Las reglas de este archivo mandan si alguna skill choca con ellas (sin Tailwind, sin CSS Grid).
+
 ## Estilos: la trampa de `additionalData`
 
 `vite.config.ts` antepone `@/styles/index.scss` a **cada** bloque `<style lang="scss">`.
