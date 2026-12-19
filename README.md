@@ -8,7 +8,7 @@ Skills de marketing, pauta, estrategia, desarrollo y productividad, listos para 
 
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-Plugin%20Marketplace-D97757?style=for-the-badge&logo=anthropic&logoColor=white)](https://docs.anthropic.com/en/docs/claude-code)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)](LICENSE)
-[![Skills](https://img.shields.io/badge/Skills-6-3b82f6?style=for-the-badge)](#-catálogo-de-skills)
+[![Skills](https://img.shields.io/badge/Skills-7-3b82f6?style=for-the-badge)](#-catálogo-de-skills)
 
 </div>
 
@@ -67,6 +67,7 @@ Y luego instala el que necesites con su comando. Para **Claude.ai**, baja el ZIP
 | 🎞️ [**editor-reels-davinci**](plugins/editor-reels-davinci) | `/plugin install editor-reels-davinci@skillforge` | [editor-reels-davinci.zip](https://github.com/yeyodev1/skillforge/releases/download/editor-reels-davinci-v1.0.1/editor-reels-davinci.zip) | DaVinci Resolve Studio + su MCP, FFmpeg, uv, WhisperX, Node y Xcode CLT |
 | 🧸 [**reel-diorama-3d**](plugins/reel-diorama-3d) | `/plugin install reel-diorama-3d@skillforge` | Aún sin ZIP (usa el marketplace) | Paquete Reels Explicativos 0.7+ en `~/reels-explicativos` y copiar el `kit/` |
 | 🖼️ [**estaticos-vendedores**](plugins/estaticos-vendedores) | `/plugin install estaticos-vendedores@skillforge` | [estaticos-vendedores.zip](https://github.com/yeyodev1/skillforge/releases/download/estaticos-vendedores-v1.0.0/estaticos-vendedores.zip) | Recomendado: Higgsfield CLI. Opcional: Chrome + Pillow (Plan HTML), MCP de Meta Ads |
+| 🎙️ [**clips-podcast**](plugins/clips-podcast) | `/plugin install clips-podcast@skillforge` | [clips-podcast.zip](https://github.com/yeyodev1/skillforge/releases/download/clips-podcast-v1.0.0/clips-podcast.zip) | También para Codex. Python, PyAV y FFmpeg para montar. faster-whisper para transcribir |
 
 Cada skill tiene en su carpeta un README con los requisitos completos y la guía de uso. La más detallada es la de [**estaticos-vendedores**](plugins/estaticos-vendedores#-instalación).
 
@@ -82,6 +83,7 @@ Para actualizar: `/plugin marketplace update skillforge`. Para quitar uno: `/plu
 | 🎞️ [**editor-reels-davinci**](plugins/editor-reels-davinci) | El flujo de Bakano: **DaVinci Resolve** edita por script y **Remotion** solo hace las gráficas detrás y delante de la persona. Voz limpia, cortes por palabra, **música de Pixabay** al compás, SFX, logos reales y subida a Drive. | *"edítame este reel"*, *"ponle música"*, *"pásalo a DaVinci"* |
 | 🧸 [**reel-diorama-3d**](plugins/reel-diorama-3d) | Reels **sin cara** en estilo maqueta 3D de juguete: muñequitos cabezones, papel, noche y flash rosa. Guion en escalera «despides al humano, pones una IA, ¿qué falla?». Voz ElevenLabs + HyperFrames + three.js. | *"hazme un video así"*, *"estilo diorama"*, *"muñequitos 3D"* |
 | 🖼️ [**estaticos-vendedores**](plugins/estaticos-vendedores) | Estáticos para **Meta Ads** (1:1, 4:5, 9:16) que venden: ficha de marca, 3 ángulos, copy para la pieza y el Administrador de Anuncios, **Higgsfield** o maquetado HTML, control de calidad y test A/B. | *"hazme estáticos para [cliente]"*, *"creativos para pauta"*, *"artes para ads"* |
+| 🎙️ [**clips-podcast**](plugins/clips-podcast) | Adelantos de estreno y cortes de podcasts en **horizontal 16:9** para Codex y Claude. Selección con tiempos, edición local, copy y revisión. | *“saca reels del podcast”*, *“arma el teaser horizontal”*, *“solo marca los mejores momentos”* |
 
 > 🔜 Más skills en camino. Este repo es el hogar de todos los plugins que publico.
 

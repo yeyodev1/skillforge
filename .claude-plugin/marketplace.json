@@ -72,6 +72,17 @@
       "source": "./plugins/estaticos-vendedores",
       "category": "marketing",
       "homepage": "https://github.com/yeyodev1/skillforge/tree/main/plugins/estaticos-vendedores"
+    },
+    {
+      "name": "clips-podcast",
+      "description": "Selecciona y monta reels horizontales de podcasts largos, con teasers de expectativa, cortes autónomos, tiempos, copy y revisión de audio y video. Compatible con Claude Code y Codex.",
+      "author": {
+        "name": "Diego Reyes",
+        "url": "https://github.com/yeyodev1"
+      },
+      "source": "./plugins/clips-podcast",
+      "category": "productivity",
+      "homepage": "https://github.com/yeyodev1/skillforge/tree/main/plugins/clips-podcast"
     }
   ]
 }

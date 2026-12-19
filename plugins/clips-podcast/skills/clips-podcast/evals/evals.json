@@ -1,0 +1,23 @@
+{
+  "skill_name": "clips-podcast",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Solo tiempos para el primer reel de expectativa. En la transcripción de borrador hay una discusión del 03:00 al 03:04, se aclara que es un sketch hasta el 03:07 y la pregunta sobre su origen llega hasta el 03:15. No tengo video todavía.",
+      "expected_output": "Plan horizontal provisional sin exportar. Conserva la aclaración, deja abierta la pregunta, evita titulares de pelea real, citas inventadas y puntuaciones sin evidencia.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Sácame tres reels de este podcast largo para Instagram. Tengo el montaje final y la transcripción del bruto. Quiero que la gente los comparta.",
+      "expected_output": "Verifica tiempos en el montaje final, selecciona escenas distintas con desenlace y motivo para compartir, exporta en horizontal 16:9 y revisa audio e imagen. No publica.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Primero quiero un teaser con las tres voces. Solo se conoce el nombre del programa. Después proponme dos ganchos alternativos por escrito.",
+      "expected_output": "Un adelanto horizontal, conserva el contexto de las respuestas, cierra con la marca sin inventar estreno y entrega las variantes como texto.",
+      "files": []
+    }
+  ]
+}

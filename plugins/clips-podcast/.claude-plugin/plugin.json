@@ -1,0 +1,21 @@
+{
+  "name": "clips-podcast",
+  "description": "Selecciona y monta reels horizontales de podcasts largos, con teasers de expectativa, cortes autónomos, tiempos, copy y revisión de audio y video. Compatible con Claude Code y Codex.",
+  "author": {
+    "name": "Diego Reyes",
+    "url": "https://github.com/yeyodev1"
+  },
+  "homepage": "https://github.com/yeyodev1/skillforge/tree/main/plugins/clips-podcast",
+  "version": "1.0.0",
+  "repository": "https://github.com/yeyodev1/skillforge",
+  "license": "MIT",
+  "keywords": [
+    "podcast",
+    "reels",
+    "teaser",
+    "horizontal",
+    "ffmpeg",
+    "whisper",
+    "codex"
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Clips de podcast"
+  short_description: "Crea teasers y reels horizontales de un episodio largo"
+  default_prompt: "Usa $clips-podcast para sacar un teaser de expectativa y tres clips horizontales de este episodio."
